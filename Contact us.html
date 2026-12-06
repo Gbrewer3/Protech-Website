@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Contact Us</title>
+<link rel="stylesheet" type="text/css" href="stylerules.css">
+<meta charset="utf-8">
+<meta name="description" content="Contact ProTech Computer Repair for fast, reliable computer and laptop repair services. Call, email, or visit us today.">
+<meta name="keywords" content="contact computer repair, ProTech Computer Repair, computer repair phone number, computer repair location">
+<meta name="author" content="ProTech Computer Repair LLC">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+<script>
+$(document).ready(function () {
+    $('#mailList').validate({
+        rules: {
+            firstname: {
+                required: true,
+                minlength: 2
+            },
+            lastname: {
+                required: true,
+                minlength: 2
+            },
+            phone: {
+                required: true,
+                digits: true,
+                minlength: 10,
+                maxlength: 10
+            },
+            email: {
+                required: true,
+                email: true
+            }
+        },
+        messages: {
+            firstname: {
+                required: "Your first name is required",
+                minlength: "Must be at least two characters"
+            },
+            lastname: {
+                required: "Your last name is required",
+                minlength: "Must be at least two characters"
+            },
+            phone: {
+                required: "Please provide a phone number",
+                digits: "Numbers only, no dashes or spaces",
+                minlength: "Phone number must be 10 digits",
+                maxlength: "Phone number must be 10 digits"
+            },
+            email: {
+                required: "You must provide an email address",
+                email: "Not a valid email address"
+            }
+        },
+        submitHandler: function (form) {
+            form.submit();
+        }
+    });
+});
+</script>
+</head>
+
+<body>
+
+<div id="container" class="centertext">
+<header><h1>Contact Us</h1></header>
+<nav>
+  <table class="menu">
+    <tr>
+      <td><a href="index.html">Home</a></td>
+      <td><a href="Business Services.html">Business Services</a></td>
+      <td><a href="Repair Services.html">Repair Services</a></td>
+      <td><a href="Cybersecurity.html">Cybersecurity</a></td>
+      <td><a href="Contact us.html">Contact Us</a></td>
+    </tr>
+  </table>
+</nav>
+<div id="left"></div>
+<div id="main">
+<div class="contactinfo">
+<img src="assets/c2.jpg" alt="ProTech Computer Repair storefront">
+<div>
+<p>123 Main Street<br>Memphis, TN 38103</p>
+<ul>
+<li>Phone: (555) 123-4567</li>
+<li>Email: info@protechrepair.com</li>
+</ul>
+<hr>
+<p>Hours: Monday-Friday 9am-6pm, Saturday 10am-4pm</p>
+</div>
+</div>
+
+<form id="mailList" action="AddToMailList.php" method="post">
+<h2>Join Our Mailing List</h2>
+<ul class="formlist">
+<li>
+<label for="firstname">First Name</label>
+<input type="text" id="firstname" name="firstname">
+</li>
+<li>
+<label for="lastname">Last Name</label>
+<input type="text" id="lastname" name="lastname">
+</li>
+<li>
+<label for="phone">Phone</label>
+<input type="tel" id="phone" name="phone">
+</li>
+<li>
+<label for="email">Email</label>
+<input type="email" id="email" name="email">
+</li>
+<li>
+<label for="birthdate">Birth Date</label>
+<input type="date" id="birthdate" name="birthdate">
+</li>
+<li>
+<span class="grouplabel">How often do you want emails?</span>
+<label for="weekly"><input type="radio" id="weekly" name="frequency" value="weekly"> Weekly</label>
+<label for="monthly"><input type="radio" id="monthly" name="frequency" value="monthly"> Monthly</label>
+<label for="quarterly"><input type="radio" id="quarterly" name="frequency" value="quarterly"> Quarterly</label>
+</li>
+<li>
+<span class="grouplabel">Services you're interested in</span>
+<label for="repair"><input type="checkbox" id="repair" name="interests[]" value="repair"> Repair</label>
+<label for="business"><input type="checkbox" id="business" name="interests[]" value="business"> Business</label>
+<label for="security"><input type="checkbox" id="security" name="interests[]" value="security"> Cybersecurity</label>
+</li>
+<li>
+<label for="referral">How did you hear about us?</label>
+<select id="referral" name="referral">
+<option value="friend">Friend</option>
+<option value="social">Social Media</option>
+<option value="search">Search Engine</option>
+<option value="other">Other</option>
+</select>
+</li>
+<li>
+<input type="submit" id="submitBtn" value="Submit">
+<input type="reset" id="resetBtn" value="Reset">
+</li>
+</ul>
+</form>
+</div>
+<footer>
+<a href="index.html">HOME</a> |
+<a href="Business Services.html">BUSINESS SERVICES</a> |
+<a href="Repair Services.html">REPAIR SERVICES</a> |
+<a href="Cybersecurity.html">CYBERSECURITY</a> |
+<a href="Contact us.html">CONTACT US</a>
+</footer>
+</div>
+
+</body>
+</html>
